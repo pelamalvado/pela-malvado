@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta charset="UTF-8">
+  <title>pela malvado</title>
+  <style>
+    body {
+      text-align: center;
+    }
+
+    .barra-superior {
+      max-width: 1000px;
+      margin: 0 auto 8px;
+      text-align: right;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 320px);
+      justify-content: center;
+      gap: 24px;
+    }
+
+    li {
+      width: 320px;
+    }
+
+    img {
+      display: block;
+      margin: 0 auto;
+    }
+
+    #link-votar {
+      position: fixed;
+      top: 8px;
+      right: 12px;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+  <div class="barra-superior">
+    <a id="link-votar" href="votar.html">votar favorito</a>
+  </div>
+
+  <img src="banner.png" width="1000" style="max-width: 100%; height: auto;">
+  <h1>pela malvado</h1>
+  <p>bienvenido a la página oficial de pela malvado</p>
+  <p>querés ver a un pelado prendido fuego haciendo bizarradas?</p>
+  <p>este es el canal correcto.</p>
+
+  <h2>videos</h2>
+
+  <label for="filtro-cat">categoría: </label>
+  <select id="filtro-cat">
+    <option value="todos">todos</option>
+    <option value="jueguitos">jueguitos</option>
+    <option value="random">random</option>
+    <option value="reacciones">reacciones</option>
+    <option value="???">???</option>
+    <option value="avisos">avisos</option>
+  </select>
+
+  <hr>
+  <h2>ETAPA 1 - "Pre-Edición"</h2>
+  <hr>
+
+  <ul>
+    <li data-cat="random">
+      <a href="https://www.youtube.com/watch?v=NZCc7PwDuEE" target="_blank">
+        <img src="https://img.youtube.com/vi/NZCc7PwDuEE/hqdefault.jpg" alt="voltereta mortal hacia atrás" width="320"><br>
+        voltereta mortal hacia atrás
+      </a>
+    </li>
+    <li data-cat="random">
+      <a href="https://www.youtube.com/watch?v=UaNhGAsHi2k" target="_blank">
+        <img src="https://img.youtube.com/vi/UaNhGAsHi2k/hqdefault.jpg" alt="estoy re enojado y secuestré a verity" width="320"><br>
+        estoy re enojado y secuestré a verity
+      </a>
+    </li>
+    <li data-cat="reacciones">
+      <a href="https://www.youtube.com/watch?v=XtjLg_8xsL0" target="_blank">
+        <img src="https://img.youtube.com/vi/XtjLg_8xsL0/hqdefault.jpg" alt="reaccionando a música que me recomendaron seguidores por el canal de whatsapp" width="320"><br>
+        reaccionando a música que me recomendaron seguidores por el canal de whatsapp
+      </a>
+    </li>
+    <li data-cat="jueguitos">
+      <a href="https://www.youtube.com/watch?v=iHLpi-SdPso" target="_blank">
+        <img src="https://img.youtube.com/vi/iHLpi-SdPso/hqdefault.jpg" alt="es verity" width="320"><br>
+        es verity
+      </a>
+    </li>
+    <li data-cat="???">
+      <a href="https://www.youtube.com/watch?v=k3Sf2flBN_Q" target="_blank">
+        <img src="https://img.youtube.com/vi/k3Sf2flBN_Q/hqdefault.jpg" alt="video sin título" width="320"><br>
+        (sin título)
+      </a>
+    </li>
+    <li data-cat="random">
+      <a href="https://www.youtube.com/watch?v=VP_4HHpSHPw" target="_blank">
+        <img src="https://img.youtube.com/vi/VP_4HHpSHPw/hqdefault.jpg" alt="perdón se me rompió la cámara perdón" width="320"><br>
+        perdón se me rompió la cámara perdón
+      </a>
+    </li>
+    <li data-cat="random">
+      <a href="https://www.youtube.com/watch?v=O_5BK_0dgdE" target="_blank">
+        <img src="https://img.youtube.com/vi/O_5BK_0dgdE/hqdefault.jpg" alt="una hora de reflexión con el pela malvado" width="320"><br>
+        una hora de reflexión con el pela malvado
+      </a>
+    </li>
+    <li data-cat="reacciones">
+      <a href="https://youtu.be/DxkogTC6Rh8?si=5N7cmxUdv-xZC1uo" target="_blank">
+        <img src="https://img.youtube.com/vi/DxkogTC6Rh8/hqdefault.jpg" alt="reaccionando a música que me recomendaron seguidores por el canal de whatsapp (parte 2)" width="320"><br>
+        reaccionando a música que me recomendaron seguidores por el canal de whatsapp (parte 2)
+      </a>
+    </li>
+    <li data-cat="jueguitos">
+      <a href="https://www.youtube.com/watch?v=Vvf-u9Ojfqg" target="_blank">
+        <img src="https://img.youtube.com/vi/Vvf-u9Ojfqg/hqdefault.jpg" alt="jugando al anderteil" width="320"><br>
+        jugando al anderteil
+      </a>
+    </li>
+    <li data-cat="random">
+      <a href="https://www.youtube.com/watch?v=d1c7Zmg_XH4" target="_blank">
+        <img src="https://img.youtube.com/vi/d1c7Zmg_XH4/hqdefault.jpg" alt="denuncia" width="320"><br>
+        denuncia
+      </a>
+    </li>
+    <li data-cat="???">
+      <a href="https://www.youtube.com/watch?v=OBCRbbLVO4k&pp=0gcJCfMIAYcqIYzv" target="_blank">
+        <img src="https://img.youtube.com/vi/OBCRbbLVO4k/hqdefault.jpg" alt="cuidado" width="320"><br>
+        cuidado
+      </a>
+    </li>
+    <li data-cat="jueguitos">
+      <a href="https://www.youtube.com/watch?v=z_H4SHCU2_8&pp=0gcJCfMIAYcqIYzv" target="_blank">
+        <img src="https://img.youtube.com/vi/z_H4SHCU2_8/hqdefault.jpg" alt="TIER LIST DE JUEGUITOS" width="320"><br>
+        TIER LIST DE JUEGUITOS
+      </a>
+    </li>
+    <li data-cat="random">
+      <a href="https://www.youtube.com/watch?v=QX2CTx2eRq0" target="_blank">
+        <img src="https://img.youtube.com/vi/QX2CTx2eRq0/hqdefault.jpg" alt="día 1 intentando poner huevos de oro" width="320"><br>
+        día 1 intentando poner huevos de oro
+      </a>
+    </li>
+    <li data-cat="???">
+      <a href="https://www.youtube.com/watch?v=IslkKHsn1Ek" target="_blank">
+        <img src="https://img.youtube.com/vi/IslkKHsn1Ek/hqdefault.jpg" alt="los tengo" width="320"><br>
+        los tengo
+      </a>
+    </li>
+    <li data-cat="jueguitos">
+      <a href="https://www.youtube.com/watch?v=NJEsW_NSyZo&pp=0gcJCfMIAYcqIYzv" target="_blank">
+        <img src="https://img.youtube.com/vi/NJEsW_NSyZo/hqdefault.jpg" alt="jugando (bah, más o menos) deltarune capítulo 1" width="320"><br>
+        jugando (bah, más o menos) deltarune capítulo 1
+      </a>
+    </li>
+    <li data-cat="jueguitos">
+      <a href="https://www.youtube.com/watch?v=4a7LiqeA7B4" target="_blank">
+        <img src="https://img.youtube.com/vi/4a7LiqeA7B4/hqdefault.jpg" alt="TOP 101 PERSONAJES DE UNDERTALE Y DELTARUNE" width="320"><br>
+        TOP 101 PERSONAJES DE UNDERTALE Y DELTARUNE
+      </a>
+    </li>
+    <li data-cat="random">
+      <a href="https://www.youtube.com/watch?v=hqTuTeOnGoM" target="_blank">
+        <img src="https://img.youtube.com/vi/hqTuTeOnGoM/hqdefault.jpg" alt="¿A QUÉ HUELEN MIS PATAS? - Pregunta seria." width="320"><br>
+        ¿A QUÉ HUELEN MIS PATAS? - Pregunta seria.
+      </a>
+    </li>
+    <li data-cat="reacciones">
+      <a href="https://www.youtube.com/watch?v=8CULdFU5I7k" target="_blank">
+        <img src="https://img.youtube.com/vi/8CULdFU5I7k/hqdefault.jpg" alt="viendo buscando a nemo" width="320"><br>
+        viendo buscando a nemo
+      </a>
+    </li>
+    <li data-cat="avisos">
+      <a href="https://www.youtube.com/watch?v=4eo05yIVVSM" target="_blank">
+        <img src="https://img.youtube.com/vi/4eo05yIVVSM/hqdefault.jpg" alt="ando enfermito achu achu" width="320"><br>
+        ando enfermito achu achu
+      </a>
+    </li>
+    <li data-cat="random">
+      <a href="https://www.youtube.com/watch?v=iD2z0GqHO3o" target="_blank">
+        <img src="https://img.youtube.com/vi/iD2z0GqHO3o/hqdefault.jpg" alt="ENTREVISTA AL PELA MALVADO (INVITADO ESPECIAL!!!!!)" width="320"><br>
+        ENTREVISTA AL PELA MALVADO (INVITADO ESPECIAL!!!!!)
+      </a>
+    </li>
+    <li data-cat="random">
+      <a href="https://www.youtube.com/watch?v=NKiHcuX7Ckg" target="_blank">
+        <img src="https://img.youtube.com/vi/NKiHcuX7Ckg/hqdefault.jpg" alt="ESPECIAL - 30 SUBS!!!!!" width="320"><br>
+        ESPECIAL - 30 SUBS!!!!!
+      </a>
+    </li>
+    <li data-cat="jueguitos">
+      <a href="https://www.youtube.com/watch?v=xR3j_Mz3Q6A" target="_blank">
+        <img src="https://img.youtube.com/vi/xR3j_Mz3Q6A/hqdefault.jpg" alt="À̴̗̒A̵̤̿A̶̧͘A̷̺̅̑A̷͈̪̿Ạ̵̈́̌͜Â̶̜A̵̺͗A̸̝̾͒A̴̩͚͐À̷͇͐ͅA̶̹͒̂Â̶̖A̶̖̟͗̌Ä̴͍́Ą̴̐Ä̷̝́A̶̭̤̎͛A̸͎̓͊A̵̩̔A̶̛͙̤" width="320"><br>
+        À̴̗̒A̵̤̿A̶̧͘A̷̺̅̑A̷͈̪̿Ạ̵̈́̌͜Â̶̜A̵̺͗A̸̝̾͒A̴̩͚͐À̷͇͐ͅA̶̹͒̂Â̶̖A̶̖̟͗̌Ä̴͍́Ą̴̐Ä̷̝́A̶̭̤̎͛A̸͎̓͊A̵̩̔A̶̛͙̤
+      </a>
+    </li>
+  </ul>
+
+  <hr>
+  <h2>ETAPA 2 - "Edición"</h2>
+  <hr>
+
+  <ul>
+    <li data-cat="random">
+      <a href="https://www.youtube.com/watch?v=JS-RcUonCpI" target="_blank">
+        <img src="https://img.youtube.com/vi/JS-RcUonCpI/hqdefault.jpg" alt="amelia es increíble como persona porque..." width="320"><br>
+        amelia es increíble como persona porque...
+      </a>
+    </li>
+    <li data-cat="random">
+      <a href="https://www.youtube.com/watch?v=aoFy_lP8SN0" target="_blank">
+        <img src="https://img.youtube.com/vi/aoFy_lP8SN0/hqdefault.jpg" alt="me cansé" width="320"><br>
+        me cansé
+      </a>
+    </li>
+    <li data-cat="avisos">
+      <a href="https://www.youtube.com/watch?v=RCgJB4Mbp10&pp=0gcJCfMIAYcqIYzv" target="_blank">
+        <img src="https://img.youtube.com/vi/RCgJB4Mbp10/hqdefault.jpg" alt="haciendo fitness - LEER DESCRIPCIÓN, POR FAVOR" width="320"><br>
+        haciendo fitness - LEER DESCRIPCIÓN, POR FAVOR
+      </a>
+    </li>
+  </ul>
+
+  <hr>
+  <p>upsi dupsi, fuí a rendir a diciembre...</p>
+  <hr>
+
+  <ul>
+    <li data-cat="???">
+      <a href="https://www.youtube.com/watch?v=Z5lbxlMWyP0&pp=0gcJCfMIAYcqIYzv" target="_blank">
+        <img src="https://img.youtube.com/vi/Z5lbxlMWyP0/hqdefault.jpg" alt="14-12-14-12-14-12" width="320"><br>
+        14-12-14-12-14-12
+      </a>
+    </li>
+    <li data-cat="avisos">
+      <a href="https://www.youtube.com/watch?v=kPU4aVhRzJw" target="_blank">
+        <img src="https://img.youtube.com/vi/kPU4aVhRzJw/hqdefault.jpg" alt="OFICIALMENTE ESTOY DE VUELTA" width="320"><br>
+        OFICIALMENTE ESTOY DE VUELTA
+      </a>
+    </li>
+    <li data-cat="jueguitos">
+      <a href="https://www.youtube.com/watch?v=HEtQSlTxcIw" target="_blank">
+        <img src="https://img.youtube.com/vi/HEtQSlTxcIw/hqdefault.jpg" alt="ME PASARON EL GTA VI" width="320"><br>
+        ME PASARON EL GTA VI
+      </a>
+    </li>
+    <li data-cat="random">
+      <a href="https://www.youtube.com/watch?v=1Y09ivelqdo" target="_blank">
+        <img src="https://img.youtube.com/vi/1Y09ivelqdo/hqdefault.jpg" alt="LELE PANCHA? ☹️☹️☹️" width="320"><br>
+        LELE PANCHA? ☹️☹️☹️
+      </a>
+    </li>
+    <li data-cat="random">
+      <a href="https://www.youtube.com/watch?v=3BctuU3mk_U" target="_blank">
+        <img src="https://img.youtube.com/vi/3BctuU3mk_U/hqdefault.jpg" alt="amelia es increíble como persona porque... (PARTE 2)" width="320"><br>
+        amelia es increíble como persona porque... (PARTE 2)
+      </a>
+    </li>
+    <li data-cat="random">
+      <a href="https://www.youtube.com/watch?v=2C91YPvCV2Q" target="_blank">
+        <img src="https://img.youtube.com/vi/2C91YPvCV2Q/hqdefault.jpg" alt="estoy muy sucio" width="320"><br>
+        estoy muy sucio
+      </a>
+    </li>
+    <li data-cat="jueguitos">
+      <a href="https://www.youtube.com/watch?v=EnnY0o2GmfI&t=3s" target="_blank">
+        <img src="https://img.youtube.com/vi/EnnY0o2GmfI/hqdefault.jpg" alt="SOY UN VIEJO ALCOHÓLICO DE 44 AÑOS Y SIRVO BEBIDAS SIENDO BARTENDER" width="320"><br>
+        SOY UN VIEJO ALCOHÓLICO DE 44 AÑOS Y SIRVO BEBIDAS SIENDO BARTENDER
+      </a>
+    </li>
+  </ul>
+
+  <hr>
+
+  <footer>
+    <p>pela malvado - 2026</p>
+  </footer>
+
+  <script>
+    const filtro = document.getElementById("filtro-cat");
+    const items = document.querySelectorAll("ul li");
+
+    filtro.addEventListener("change", () => {
+      const cat = filtro.value;
+      items.forEach((li) => {
+        if (cat === "todos" || li.dataset.cat === cat) {
+          li.style.display = "";
+        } else {
+          li.style.display = "none";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

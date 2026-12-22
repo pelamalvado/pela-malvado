@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta charset="UTF-8">
+  <title>votar favorito - pela malvado</title>
+  <style>
+    body {
+      text-align: center;
+    }
+
+    form {
+      max-width: 420px;
+      margin: 24px auto;
+      text-align: left;
+    }
+
+    select,
+    button {
+      width: 100%;
+      margin-top: 8px;
+      padding: 6px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      max-width: 640px;
+      margin: 24px auto;
+      text-align: left;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 6px 0;
+      border-bottom: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">volver a videos</a></p>
+  <h1>votar video favorito</h1>
+
+  <form id="form-voto">
+    <label for="select-favorito">elegí tu video favorito:</label>
+    <select id="select-favorito"></select>
+    <button id="btn-guardar" type="submit">guardar voto</button>
+  </form>
+
+  <p id="estado-voto"></p>
+
+  <h2>votos</h2>
+  <ul id="lista-votos"></ul>
+
+  <script>
+    const videos = [
+      { id: "NZCc7PwDuEE", titulo: "voltereta mortal hacia atrás", url: "https://www.youtube.com/watch?v=NZCc7PwDuEE" },
+      { id: "UaNhGAsHi2k", titulo: "estoy re enojado y secuestré a verity", url: "https://www.youtube.com/watch?v=UaNhGAsHi2k" },
+      { id: "XtjLg_8xsL0", titulo: "reaccionando a música que me recomendaron seguidores por el canal de whatsapp", url: "https://www.youtube.com/watch?v=XtjLg_8xsL0" },
+      { id: "iHLpi-SdPso", titulo: "es verity", url: "https://www.youtube.com/watch?v=iHLpi-SdPso" },
+      { id: "k3Sf2flBN_Q", titulo: "(sin título)", url: "https://www.youtube.com/watch?v=k3Sf2flBN_Q" },
+      { id: "VP_4HHpSHPw", titulo: "perdón se me rompió la cámara perdón", url: "https://www.youtube.com/watch?v=VP_4HHpSHPw" },
+      { id: "O_5BK_0dgdE", titulo: "una hora de reflexión con el pela malvado", url: "https://www.youtube.com/watch?v=O_5BK_0dgdE" },
+      { id: "DxkogTC6Rh8", titulo: "reaccionando a música que me recomendaron seguidores por el canal de whatsapp (parte 2)", url: "https://youtu.be/DxkogTC6Rh8?si=5N7cmxUdv-xZC1uo" },
+      { id: "Vvf-u9Ojfqg", titulo: "jugando al anderteil", url: "https://www.youtube.com/watch?v=Vvf-u9Ojfqg" },
+      { id: "d1c7Zmg_XH4", titulo: "denuncia", url: "https://www.youtube.com/watch?v=d1c7Zmg_XH4" },
+      { id: "OBCRbbLVO4k", titulo: "cuidado", url: "https://www.youtube.com/watch?v=OBCRbbLVO4k&pp=0gcJCfMIAYcqIYzv" },
+      { id: "z_H4SHCU2_8", titulo: "TIER LIST DE JUEGUITOS", url: "https://www.youtube.com/watch?v=z_H4SHCU2_8&pp=0gcJCfMIAYcqIYzv" },
+      { id: "QX2CTx2eRq0", titulo: "día 1 intentando poner huevos de oro", url: "https://www.youtube.com/watch?v=QX2CTx2eRq0" },
+      { id: "IslkKHsn1Ek", titulo: "los tengo", url: "https://www.youtube.com/watch?v=IslkKHsn1Ek" },
+      { id: "NJEsW_NSyZo", titulo: "jugando (bah, más o menos) deltarune capítulo 1", url: "https://www.youtube.com/watch?v=NJEsW_NSyZo&pp=0gcJCfMIAYcqIYzv" },
+      { id: "4a7LiqeA7B4", titulo: "TOP 101 PERSONAJES DE UNDERTALE Y DELTARUNE", url: "https://www.youtube.com/watch?v=4a7LiqeA7B4" },
+      { id: "hqTuTeOnGoM", titulo: "¿A QUÉ HUELEN MIS PATAS? - Pregunta seria.", url: "https://www.youtube.com/watch?v=hqTuTeOnGoM" },
+      { id: "8CULdFU5I7k", titulo: "viendo buscando a nemo", url: "https://www.youtube.com/watch?v=8CULdFU5I7k" },
+      { id: "4eo05yIVVSM", titulo: "ando enfermito achu achu", url: "https://www.youtube.com/watch?v=4eo05yIVVSM" },
+      { id: "iD2z0GqHO3o", titulo: "ENTREVISTA AL PELA MALVADO (INVITADO ESPECIAL!!!!!)", url: "https://www.youtube.com/watch?v=iD2z0GqHO3o" },
+      { id: "NKiHcuX7Ckg", titulo: "ESPECIAL - 30 SUBS!!!!!", url: "https://www.youtube.com/watch?v=NKiHcuX7Ckg" },
+      { id: "xR3j_Mz3Q6A", titulo: "À̴̗̒A̵̤̿A̶̧͘A̷̺̅̑A̷͈̪̿Ạ̵̈́̌͜Â̶̜A̵̺͗A̸̝̾͒A̴̩͚͐À̷͇͐ͅA̶̹͒̂Â̶̖A̶̖̟͗̌Ä̴͍́Ą̴̐Ä̷̝́A̶̭̤̎͛A̸͎̓͊A̵̩̔A̶̛͙̤", url: "https://www.youtube.com/watch?v=xR3j_Mz3Q6A" },
+      { id: "JS-RcUonCpI", titulo: "amelia es increíble como persona porque...", url: "https://www.youtube.com/watch?v=JS-RcUonCpI" },
+      { id: "aoFy_lP8SN0", titulo: "me cansé", url: "https://www.youtube.com/watch?v=aoFy_lP8SN0" },
+      { id: "RCgJB4Mbp10", titulo: "haciendo fitness - LEER DESCRIPCIÓN, POR FAVOR", url: "https://www.youtube.com/watch?v=RCgJB4Mbp10&pp=0gcJCfMIAYcqIYzv" },
+      { id: "Z5lbxlMWyP0", titulo: "14-12-14-12-14-12", url: "https://www.youtube.com/watch?v=Z5lbxlMWyP0&pp=0gcJCfMIAYcqIYzv" },
+      { id: "kPU4aVhRzJw", titulo: "OFICIALMENTE ESTOY DE VUELTA", url: "https://www.youtube.com/watch?v=kPU4aVhRzJw" },
+      { id: "HEtQSlTxcIw", titulo: "ME PASARON EL GTA VI", url: "https://www.youtube.com/watch?v=HEtQSlTxcIw" },
+      { id: "1Y09ivelqdo", titulo: "LELE PANCHA? ☹️☹️☹️", url: "https://www.youtube.com/watch?v=1Y09ivelqdo" },
+      { id: "3BctuU3mk_U", titulo: "amelia es increíble como persona porque... (PARTE 2)", url: "https://www.youtube.com/watch?v=3BctuU3mk_U" },
+      { id: "2C91YPvCV2Q", titulo: "estoy muy sucio", url: "https://www.youtube.com/watch?v=2C91YPvCV2Q" },
+      { id: "EnnY0o2GmfI", titulo: "SOY UN VIEJO ALCOHÓLICO DE 44 AÑOS Y SIRVO BEBIDAS SIENDO BARTENDER", url: "https://www.youtube.com/watch?v=EnnY0o2GmfI&t=3s" }
+    ];
+
+    const selectFav = document.getElementById("select-favorito");
+    const formVoto = document.getElementById("form-voto");
+    const btnGuardar = document.getElementById("btn-guardar");
+    const estadoVoto = document.getElementById("estado-voto");
+    const listaVotos = document.getElementById("lista-votos");
+
+    function cargarConteos() {
+      try {
+        return JSON.parse(localStorage.getItem("pela_votos_conteo") || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function guardarConteos(conteos) {
+      localStorage.setItem("pela_votos_conteo", JSON.stringify(conteos));
+    }
+
+    function actualizarEstadoUI() {
+      const votoActualId = localStorage.getItem("pela_fav_id");
+      const video = videos.find((v) => v.id === votoActualId);
+
+      if (votoActualId) {
+        selectFav.value = votoActualId;
+        btnGuardar.textContent = "cambiar voto";
+        estadoVoto.textContent = video
+          ? `tu voto actual: ${video.titulo} (podés cambiarlo cuando quieras)`
+          : "tenés 1 voto guardado (podés cambiarlo cuando quieras)";
+      } else {
+        btnGuardar.textContent = "guardar voto";
+        estadoVoto.textContent = "todavía no votaste";
+      }
+    }
+
+    function renderizarVotos() {
+      const conteos = cargarConteos();
+      listaVotos.innerHTML = "";
+
+      videos.forEach((v) => {
+        const li = document.createElement("li");
+        const spanTitulo = document.createElement("span");
+        const spanCantidad = document.createElement("strong");
+
+        spanTitulo.textContent = v.titulo;
+        spanCantidad.textContent = conteos[v.id] || 0;
+
+        li.appendChild(spanTitulo);
+        li.appendChild(spanCantidad);
+        listaVotos.appendChild(li);
+      });
+    }
+
+    videos.forEach((v) => {
+      const option = document.createElement("option");
+      option.value = v.id;
+      option.textContent = v.titulo;
+      selectFav.appendChild(option);
+    });
+
+    formVoto.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const nuevoId = selectFav.value;
+      const anteriorId = localStorage.getItem("pela_fav_id");
+      const conteos = cargarConteos();
+
+      if (anteriorId === nuevoId) {
+        actualizarEstadoUI();
+        return;
+      }
+
+      if (anteriorId && conteos[anteriorId]) {
+        conteos[anteriorId] = Math.max(0, conteos[anteriorId] - 1);
+      }
+
+      conteos[nuevoId] = (conteos[nuevoId] || 0) + 1;
+      guardarConteos(conteos);
+      localStorage.setItem("pela_fav_id", nuevoId);
+
+      renderizarVotos();
+      actualizarEstadoUI();
+    });
+
+    renderizarVotos();
+    actualizarEstadoUI();
+  </script>
+</body>
+</html>
